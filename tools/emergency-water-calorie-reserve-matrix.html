@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Water Reserve & Long-Term Calorie Rotation Matrix — Free Interactive Calculator & Printable System</title>
+    <meta name="description" content="Calculate household potable reserves, oxygen absorber volumes, and active shelf-life rotation across bulk pantries.">
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 840px; margin: 0 auto; padding: 24px; background: #0f172a; color: #f8fafc; line-height: 1.6; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 24px; margin-bottom: 24px; }
+        .cta { background: linear-gradient(135deg, #1e3a8a, #0f172a); border: 2px solid #38bdf8; border-radius: 10px; padding: 24px; text-align: center; }
+        .btn { display: inline-block; background: #22c55e; color: #052e16; font-weight: 700; padding: 12px 24px; border-radius: 6px; text-decoration: none; margin-top: 12px; }
+        input, select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; margin: 4px 0; }
+        a { color: #38bdf8; }
+    </style>
+</head>
+<body>
+    <p><a href="../index.html">&larr; All Utility Calculators & Systems</a></p>
+    <h1>Emergency Water Reserve & Long-Term Calorie Rotation Matrix</h1>
+    <p>Calculate household potable reserves, oxygen absorber volumes, and active shelf-life rotation across bulk pantries.</p>
+    <div class="card">
+        <h2>Interactive Quick Calculator</h2>
+        <div class="calc-box" style="background:#0f172a;color:#f8fafc;padding:24px;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;max-width:540px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.4);border:1px solid #334155;">
+  <h3 style="margin-top:0;font-size:1.25rem;color:#38bdf8;border-bottom:1px solid #334155;padding-bottom:12px;">Household Emergency Reserve Calculator</h3>
+  <p style="font-size:0.875rem;color:#94a3b8;margin-bottom:20px;">Calculate minimum baseline potable water, total nutritional calories, and purification chemical volumes for emergency readiness.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div>
+      <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Adults (13+ yrs)</label>
+      <input type="number" id="calc-adults" value="2" min="1" max="20" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #475569;border-radius:6px;padding:8px 10px;color:#fff;font-size:0.95rem;">
+    </div>
+    <div>
+      <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Children (<12 yrs)</label>
+      <input type="number" id="calc-children" value="1" min="0" max="20" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #475569;border-radius:6px;padding:8px 10px;color:#fff;font-size:0.95rem;">
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+    <div>
+      <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Pets (Dogs/Cats)</label>
+      <input type="number" id="calc-pets" value="1" min="0" max="10" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #475569;border-radius:6px;padding:8px 10px;color:#fff;font-size:0.95rem;">
+    </div>
+    <div>
+      <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Reserve Buffer (Days)</label>
+      <input type="number" id="calc-days" value="14" min="1" max="180" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #475569;border-radius:6px;padding:8px 10px;color:#fff;font-size:0.95rem;">
+    </div>
+  </div>
+  <div style="margin-bottom:20px;">
+    <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Climate & Physical Strain</label>
+    <select id="calc-climate" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #475569;border-radius:6px;padding:8px 10px;color:#fff;font-size:0.95rem;">
+      <option value="1.0">Standard Moderate Environment (1.0 Gal/adult/day)</option>
+      <option value="1.5">High Heat / Arid or Strenuous Labor (1.5 Gal/adult/day)</option>
+    </select>
+  </div>
+  <div style="background:#1e293b;border:1px solid #3b82f6;border-radius:8px;padding:16px;margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:0.875rem;color:#cbd5e1;">Potable Water Required:</span>
+      <span id="res-water" style="font-size:1.15rem;font-weight:700;color:#38bdf8;">0 Gal</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:0.875rem;color:#cbd5e1;">Standard 55-Gal Drums:</span>
+      <span id="res-drums" style="font-size:1rem;font-weight:600;color:#f8fafc;">0 Drums</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:0.875rem;color:#cbd5e1;">Emergency Food Energy:</span>
+      <span id="res-calories" style="font-size:1.15rem;font-weight:700;color:#4ade80;">0 kCal</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #334155;padding-top:8px;margin-top:8px;">
+      <span style="font-size:0.85rem;color:#94a3b8;">Bleach Required (6% Sodium Hypochlorite):</span>
+      <span id="res-bleach" style="font-size:0.95rem;font-weight:600;color:#fbbf24;">0 mL</span>
+    </div>
+  </div>
+  <script>
+    (function(){
+      function recalculate(){
+        const adults = Math.max(0, parseInt(document.getElementById('calc-adults').value) || 0);
+        const children = Math.max(0, parseInt(document.getElementById('calc-children').value) || 0);
+        const pets = Math.max(0, parseInt(document.getElementById('calc-pets').value) || 0);
+        const days = Math.max(1, parseInt(document.getElementById('calc-days').value) || 1);
+        const climateMultiplier = parseFloat(document.getElementById('calc-climate').value) || 1.0;
+        const adultGalDaily = 1.0 * climateMultiplier;
+        const childGalDaily = 0.5 * climateMultiplier;
+        const petGalDaily = 0.5;
+        const totalWaterGal = Math.ceil(((adults * adultGalDaily) + (children * childGalDaily) + (pets * petGalDaily)) * days);
+        const drumsRequired = (totalWaterGal / 55).toFixed(1);
+        const totalCalories = ((adults * 2200) + (children * 1600)) * days;
+        const bleachDrops = totalWaterGal * 8;
+        const bleachMl = (bleachDrops * 0.05).toFixed(1);
+        document.getElementById('res-water').textContent = totalWaterGal.toLocaleString() + ' Gallons (' + Math.round(totalWaterGal * 3.785) + ' L)';
+        document.getElementById('res-drums').textContent = drumsRequired + ' (' + Math.ceil(totalWaterGal / 55) + ' fully filled)';
+        document.getElementById('res-calories').textContent = totalCalories.toLocaleString() + ' kCal';
+        document.getElementById('res-bleach').textContent = bleachMl + ' mL (' + Math.ceil(bleachDrops) + ' drops)';
+      }
+      const inputs = ['calc-adults','calc-children','calc-pets','calc-days','calc-climate'];
+      inputs.forEach(function(id){
+        const el = document.getElementById(id);
+        el.addEventListener('input', recalculate);
+        el.addEventListener('change', recalculate);
+      });
+      recalculate();
+    })();
+  </script>
+</div>
+    </div>
+    <div class="cta">
+        <h2>Need the Complete Offline Binder PDF + Editable Excel System?</h2>
+        <p>Download the pre-formatted <strong>Reserve_Inventory_Audit (.xlsx)</strong> and the printable <strong>Household Emergency Calorie & Water Engineering Field Guide (.pdf)</strong> reference sheet.</p>
+        <a class="btn" href="https://xasz.gumroad.com/l/bicimo" target="_blank">Download Complete Bundle ($6) &rarr;</a>
+    </div>
+</body>
+</html>
